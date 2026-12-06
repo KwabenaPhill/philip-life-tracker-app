@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Philip Life Tracker v73</title>
+<title>Philip Life Tracker v74</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#080808"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1759,7 +1759,7 @@ body[data-pg="today"] .v7sl::after{background:#1A3A5E}
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF9F43"><path d="M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 6 6 6 11 0 4-3 7-7 7z"/></svg><b id="hStreak">0</b></span>
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#34D36E"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b id="hToday">0/0</b></span>
     </div>
-    <span class="header-ver" style="display:none">v73</span><b id="hDate" style="display:none"></b>
+    <span class="header-ver" style="display:none">v74</span><b id="hDate" style="display:none"></b>
   </div>
 </div>
 
@@ -1871,7 +1871,7 @@ function addStarterRoutines(){
   R=R.concat(add);sR();render();toast(add.length+' routines added ✅');
 }
 function backupChallenges(){
-  const data={kind:'plt_challenges',v:1,appVersion:73,at:new Date().toISOString(),CG};
+  const data={kind:'plt_challenges',v:1,appVersion:74,at:new Date().toISOString(),CG};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_challenges_${tod()}.json`;a.click();toast('Challenges backup downloaded! 📥');
@@ -4217,7 +4217,7 @@ function registerAppServiceWorker(){
 }
 
 function backup(){
-  const data={v:11,appVersion:73,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
+  const data={v:11,appVersion:74,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_tracker_${tod()}.json`;a.click();toast('Backup downloaded! 📥');
@@ -4361,7 +4361,9 @@ function v7catChips(list){
 const _v66render=render;
 const V73_TAB={today:['\ue518','#0B57D0','Today'],plan:['\uebcc','#8430CE','Plan'],history:['\ue28e','#00796E','History'],content:['\uf06a','#B06000','Content'],challenges:['\ue71a','#967000','Challenges'],settings:['\ue8b8','#4C4F53','Settings']};
 function v73hdr(){const t=V73_TAB[curTab]||V73_TAB.today,ic0=document.getElementById('v73hic'),tt=document.getElementById('v73ht');if(ic0){ic0.textContent=t[0];ic0.style.background=t[1];}if(tt)tt.textContent=t[2];}
-render=function(){document.body.dataset.pg=curTab;v73hdr();_v66render();};
+let v74last='';
+render=function(){document.body.dataset.pg=curTab;v73hdr();const k=curTab+'|'+(typeof settingsMode!=='undefined'?settingsMode:'');const sw=k!==v74last;v74last=k;_v66render();
+  const m=document.getElementById('main');if(m&&sw){m.classList.remove('v74in');void m.offsetWidth;m.classList.add('v74in');}};
 
 // =====================================================
 // TODAY
@@ -5165,6 +5167,13 @@ html.gstyle .tabs{padding-left:2px!important;padding-right:2px!important;gap:0!i
 html.gstyle .tabs .tab{flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;overflow:hidden}
 html.gstyle .tabs .tab .tab-icon{width:min(56px,94%)!important}
 html.gstyle .tabs .tab .tab-lb{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,2.85vw,12px);line-height:1.25}
+</style>
+<style id="v74-smooth">
+/* v74: no blink on taps (the page no longer fades in again on every tick or edit), quick fade only when you change page; future challenge boxes visible */
+.fi,.fi .tcard,.fi .bkrow,.fi .habit-card,.fi .cat-grp,.fi .rrow{animation:none!important}
+@keyframes v74fade{from{opacity:.35}to{opacity:1}}
+#main.v74in{animation:v74fade .14s ease-out}
+html.gstyle .cg-grid-cell.future{background:#101012!important;box-shadow:inset 0 0 0 1px #303336!important}
 </style>
 </body>
 <!-- v48 final deployment marker -->
