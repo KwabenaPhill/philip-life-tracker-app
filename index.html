@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Philip Life Tracker v74</title>
+<title>Philip Life Tracker v75</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#080808"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1759,7 +1759,7 @@ body[data-pg="today"] .v7sl::after{background:#1A3A5E}
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF9F43"><path d="M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 6 6 6 11 0 4-3 7-7 7z"/></svg><b id="hStreak">0</b></span>
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#34D36E"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b id="hToday">0/0</b></span>
     </div>
-    <span class="header-ver" style="display:none">v74</span><b id="hDate" style="display:none"></b>
+    <span class="header-ver" style="display:none">v75</span><b id="hDate" style="display:none"></b>
   </div>
 </div>
 
@@ -1871,7 +1871,7 @@ function addStarterRoutines(){
   R=R.concat(add);sR();render();toast(add.length+' routines added ✅');
 }
 function backupChallenges(){
-  const data={kind:'plt_challenges',v:1,appVersion:74,at:new Date().toISOString(),CG};
+  const data={kind:'plt_challenges',v:1,appVersion:75,at:new Date().toISOString(),CG};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_challenges_${tod()}.json`;a.click();toast('Challenges backup downloaded! 📥');
@@ -4217,7 +4217,7 @@ function registerAppServiceWorker(){
 }
 
 function backup(){
-  const data={v:11,appVersion:74,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
+  const data={v:11,appVersion:75,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_tracker_${tod()}.json`;a.click();toast('Backup downloaded! 📥');
@@ -4304,8 +4304,8 @@ function v7ring(pct,size,sw,label,sub){
   const r=(size-sw)/2-1,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(100,pct))/100),cx=size/2;
   return `<svg class="v7ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#232326" stroke-width="${sw}"/>${pct>0?`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#0A84FF" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 ${cx} ${cx})"/>`:''}${label?`<text x="${cx}" y="${sub?cx+1:cx+5}" text-anchor="middle" fill="#F5F5F7" font-size="${Math.round(size/4.4)}" font-weight="800">${label}</text>`:''}${sub?`<text x="${cx}" y="${cx+13}" text-anchor="middle" fill="#9A9AA0" font-size="8" font-weight="700" letter-spacing="1">${sub}</text>`:''}</svg>`;
 }
-function v7tag(text,color,solid){return `<span class="v7tag${solid?' solid':''}"${color?` style="--tc:${color}"`:''}>${esc(v7noemo(text))}</span>`;}
-function v7chip(icon,text,style){return `<span class="v7chip"${style?` style="${style}"`:''}>${icon?ic(icon):''}${text}</span>`;}
+function v7tag(text,color,solid){return `<span class="v7tag${solid?' solid':''}${/^missed$/i.test(String(text))?' v75miss':''}"${color?` style="--tc:${color}"`:''}>${esc(v7noemo(text))}</span>`;}
+function v7chip(icon,text,style){return `<span class="v7chip${icon==='clock'?' v75time':''}"${style?` style="${style}"`:''}>${icon?ic(icon):''}${text}</span>`;}
 function v7catName(cat){return v7noemo(cat.name)||'Other';}
 function v7day3(d){const dt=new Date(d+'T00:00:00');return DAYS[dt.getDay()];}
 function v7dnum(d){return new Date(d+'T00:00:00').getDate();}
@@ -5174,6 +5174,14 @@ html.gstyle .tabs .tab .tab-lb{display:block;max-width:100%;white-space:nowrap;o
 @keyframes v74fade{from{opacity:.35}to{opacity:1}}
 #main.v74in{animation:v74fade .14s ease-out}
 html.gstyle .cg-grid-cell.future{background:#101012!important;box-shadow:inset 0 0 0 1px #303336!important}
+</style>
+<style id="v75-badges">
+/* v75: times in red pills, tags in yellow pills (like Match Vision) */
+html.gstyle body .v7chip.v75time{background:#E5383B!important;color:#FFFFFF!important;font-weight:600!important;border:none!important;padding:3px 10px!important;border-radius:999px!important}
+html.gstyle body .v7chip.v75time .lic{display:none!important}
+html.gstyle body .v7tag{background:#E1F54E!important;color:#111111!important;border:none!important;font-weight:700!important;padding:2px 10px!important;border-radius:999px!important}
+html.gstyle body .v7tag.v75miss{background:#E5383B!important;color:#FFFFFF!important}
+html.gstyle body .v7card.done .v7chip.v75time,html.gstyle body .v7card.done .v7tag{opacity:.55}
 </style>
 </body>
 <!-- v48 final deployment marker -->
