@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Philip Life Tracker v75</title>
+<title>Philip Life Tracker v76</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#080808"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1759,7 +1759,7 @@ body[data-pg="today"] .v7sl::after{background:#1A3A5E}
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF9F43"><path d="M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 6 6 6 11 0 4-3 7-7 7z"/></svg><b id="hStreak">0</b></span>
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#34D36E"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b id="hToday">0/0</b></span>
     </div>
-    <span class="header-ver" style="display:none">v75</span><b id="hDate" style="display:none"></b>
+    <span class="header-ver" style="display:none">v76</span><b id="hDate" style="display:none"></b>
   </div>
 </div>
 
@@ -1871,7 +1871,7 @@ function addStarterRoutines(){
   R=R.concat(add);sR();render();toast(add.length+' routines added ✅');
 }
 function backupChallenges(){
-  const data={kind:'plt_challenges',v:1,appVersion:75,at:new Date().toISOString(),CG};
+  const data={kind:'plt_challenges',v:1,appVersion:76,at:new Date().toISOString(),CG};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_challenges_${tod()}.json`;a.click();toast('Challenges backup downloaded! 📥');
@@ -4217,7 +4217,7 @@ function registerAppServiceWorker(){
 }
 
 function backup(){
-  const data={v:11,appVersion:75,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
+  const data={v:11,appVersion:76,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_tracker_${tod()}.json`;a.click();toast('Backup downloaded! 📥');
@@ -4407,13 +4407,7 @@ rToday=function(){
   const tTot=tl.length+cr.length,tDn=tl.filter(t=>t.done).length+cr.filter(c=>c.t.done).length;
   const rDn=rt.filter(r=>RL[today]?.[r.id]).length;
   const cDn=cOn?ctAct.filter(t=>CC[today]?.[t.id]).length:0,cTot=cOn?ctAct.length:0;
-  h+=v7sl("Today's progress");
-  h+=`<div class="v7cd" style="padding:8px"><div class="v7tiles">
-    <div class="v7tl ${nx&&nx.k==='task'?'on':''}"><div class="k">Tasks</div><div class="v"><span class="v73n v73k" style="color:#BF78FF">${tDn}<small>/${tTot}</small></span></div></div>
-    <div class="v7tl ${nx&&nx.k==='routine'?'on':''}"><div class="k">Routines</div><div class="v"><span class="v73n v73k" style="color:#00D6C8">${rDn}<small>/${rt.length}</small></span></div></div>
-    <div class="v7tl ${nx&&nx.k==='content'?'on':''}"><div class="k">Content</div><div class="v"><span class="v73n v73k" style="color:#FF9F43">${cDn}<small>/${cTot}</small></span></div></div>
-  </div></div>`;
-
+  // v76: progress tiles removed (the header already shows done/total for today)
   h+=v7sl('Up next');
   if(nx){
     h+=`<div class="v7card v73next"><div class="v7card-row">${v73lead(nx.k,nx.k==='task'?v73catBg(nx.col):null)}<div class="v7card-main">${v7tag(nx.tag,nx.col)}<div class="v7title">${esc(nx.title)}</div><div class="v7chips">${v7chip('clock',nx.time?t12(nx.time):'Any time')}</div></div><button class="v7tick" onclick="${nx.act}" aria-label="Tick">${ic('check')}</button></div></div>`;
@@ -4492,7 +4486,6 @@ rPlan=function(){
   const m=document.getElementById('main');
   const today=tod(),tl=gt(pDate);
   let h=`<div class="fi">${showPasteUndoBanner()}`;
-  h+=v7sl('Pick a date');
   const days=[];for(let i=0;i<14;i++)days.push(addDays(today,i));
   const inStrip=days.includes(pDate);
   h+=`<div class="v7strip" id="v7planStrip">`+days.map(d=>`<div class="v7dc ${d===pDate?'on':''}" onclick="spd('${d}')"><div class="d">${v7day3(d)}</div><div class="n">${v7dnum(d)}</div><div class="c">${gt(d).length}</div></div>`).join('')+`<div class="v7dc cal ${inStrip?'':'on'}" aria-label="Pick any date">${ic('calendar')}<input type="date" value="${pDate}" onchange="spd(this.value)" aria-label="Pick any date"/></div></div>`;
@@ -4595,7 +4588,6 @@ rHistory=function(){
   const missed=tl.filter(t=>!t.done),fin=tl.filter(t=>t.done);
   const hrt=routinesFor(hDate),hrtDone=hrt.filter(r=>RL[hDate]?.[r.id]).length;
   let h=`<div class="fi">`;
-  h+=v7sl('Pick a past date');
   const days=[];for(let i=13;i>=0;i--)days.push(addDays(today,-i));
   const inStrip=days.includes(hDate);
   h+=`<div class="v7strip" id="v7histStrip"><div class="v7dc cal ${inStrip?'':'on'}" aria-label="Pick any past date">${ic('calendar')}<input type="date" value="${hDate}" max="${today}" onchange="shd(this.value)" aria-label="Pick any past date"/></div>`+days.map(d=>`<div class="v7dc ${d===hDate?'on':''}" onclick="shd('${d}')"><div class="d">${v7day3(d)}</div><div class="n">${v7dnum(d)}</div><div class="c">${dayScore(d).pct}%</div></div>`).join('')+`</div>`;
