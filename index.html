@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Philip Life Tracker v76</title>
+<title>Philip Life Tracker v77</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#080808"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1759,7 +1759,7 @@ body[data-pg="today"] .v7sl::after{background:#1A3A5E}
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF9F43"><path d="M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 6 6 6 11 0 4-3 7-7 7z"/></svg><b id="hStreak">0</b></span>
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#34D36E"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b id="hToday">0/0</b></span>
     </div>
-    <span class="header-ver" style="display:none">v76</span><b id="hDate" style="display:none"></b>
+    <span class="header-ver" style="display:none">v77</span><b id="hDate" style="display:none"></b>
   </div>
 </div>
 
@@ -1871,7 +1871,7 @@ function addStarterRoutines(){
   R=R.concat(add);sR();render();toast(add.length+' routines added ✅');
 }
 function backupChallenges(){
-  const data={kind:'plt_challenges',v:1,appVersion:76,at:new Date().toISOString(),CG};
+  const data={kind:'plt_challenges',v:1,appVersion:77,at:new Date().toISOString(),CG};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_challenges_${tod()}.json`;a.click();toast('Challenges backup downloaded! 📥');
@@ -3120,10 +3120,10 @@ function showPasteChoice(){
     <div class="pp-choice-note">Replace only removes the existing <b>tasks</b> on the affected dates. Your routines, content, Task Bank and other saved data stay safe.</div>
     <div class="pp-actions"><button class="btn btn-ghost" onclick="pastePendingApply=null;renderPasteReview(0)">← Back to review</button><button class="btn btn-ghost" onclick="closePasteWholePlan()">Cancel</button></div></div>`);
 }
-function sameTask(date,text){const q=text.trim().toLowerCase();return gt(date).some(t=>(t.text||'').trim().toLowerCase()===q);}
-function sameBank(text){const q=text.trim().toLowerCase();return BK.some(b=>(b.text||'').trim().toLowerCase()===q);}
-function sameRoutine(text,time,days,repeatType,dayOfMonth,lastDay,interval){const q=text.trim().toLowerCase();return R.some(r=>(r.text||'').trim().toLowerCase()===q&&(r.time||'')===(time||'')&&(r.repeatType||'weekly')===(repeatType||'weekly')&&JSON.stringify((r.days||[]).slice().sort((a,b)=>a-b))===JSON.stringify((days||[]).slice().sort((a,b)=>a-b))&&(+r.dayOfMonth||null)===(+dayOfMonth||null)&&!!r.lastDay===!!lastDay&&(r.interval||1)===(interval||1));}
-function sameContent(day,text){const q=text.trim().toLowerCase();return cget(day).some(t=>(t.text||'').trim().toLowerCase()===q);}
+function sameTask(date,text){const q=noEmo(text).trim().toLowerCase();return gt(date).some(t=>noEmo(t.text).trim().toLowerCase()===q);}
+function sameBank(text){const q=noEmo(text).trim().toLowerCase();return BK.some(b=>noEmo(b.text).trim().toLowerCase()===q);}
+function sameRoutine(text,time,days,repeatType,dayOfMonth,lastDay,interval){const q=noEmo(text).trim().toLowerCase();return R.some(r=>noEmo(r.text).trim().toLowerCase()===q&&(r.time||'')===(time||'')&&(r.repeatType||'weekly')===(repeatType||'weekly')&&JSON.stringify((r.days||[]).slice().sort((a,b)=>a-b))===JSON.stringify((days||[]).slice().sort((a,b)=>a-b))&&(+r.dayOfMonth||null)===(+dayOfMonth||null)&&!!r.lastDay===!!lastDay&&(r.interval||1)===(interval||1));}
+function sameContent(day,text){const q=noEmo(text).trim().toLowerCase();return cget(day).some(t=>noEmo(t.text).trim().toLowerCase()===q);}
 function recordPasteUndo(){
   clearTimeout(pasteUndoTimer);
   pasteUndoTimer=setTimeout(()=>{pasteUndoState=null;render();},15000);
@@ -4217,7 +4217,7 @@ function registerAppServiceWorker(){
 }
 
 function backup(){
-  const data={v:11,appVersion:76,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
+  const data={v:11,appVersion:77,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_tracker_${tod()}.json`;a.click();toast('Backup downloaded! 📥');
@@ -4746,6 +4746,42 @@ backup=function(){_v66backup();try{sv('plt_lastBackup',new Date().toISOString())
 // Install card disappears once installed
 window.addEventListener('appinstalled',()=>{if(curTab==='settings')rSettings();});
 
+// ===================== v77 =====================
+// Screen changes only: saved data and storage names are not touched.
+// no emoji anywhere on screen. Saved names are not touched, they are only shown without the emoji.
+const NOEMO=/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{E0020}-\u{E007F}]|[\u{FE0F}\u{200D}\u{20E3}])+[ \t]*/gu;
+function noEmo(s){const a=String(s==null?'':s),b=a.replace(NOEMO,'').replace(/[ \t]+$/gm,'');return b.trim()?b:a;}
+const _escRaw=esc;esc=function(s){return _escRaw(noEmo(s));};
+const _cfRaw=window.confirm.bind(window);window.confirm=function(m){return _cfRaw(noEmo(m));};
+const _crRaw=copyRolled;copyRolled=function(){_crRaw();const b=document.querySelector('#copyOverlay .copy-btns .btn');if(b)b.innerHTML=ic('copy')+'Copy';};
+// nothing looks ticked until it is done
+ICP.tasks='<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>'; // plain list icon, no small ticks inside
+const _tcRaw=tcHTML;tcHTML=function(){return _tcRaw.apply(this,arguments).replace(/<button class="v7done-btn" onclick="(markDone\('[^']*'\))">[\s\S]*?<\/button>/,(m,a)=>`<button class="v7tick" onclick="${a}" aria-label="Mark as done">${ic('check')}</button>`);}; // History: empty circle in place of the "tick Done" button
+const _uhRaw=updHeaderStats;updHeaderStats=function(){_uhRaw();const e=document.getElementById('hToday');if(!e)return;const p=e.textContent.split('/').map(Number);e.parentElement.classList.toggle('alldone',p[1]>0&&p[0]>=p[1]);}; // top counter: empty circle until all is done
+
+// Plan dates: open row, blue circle on the chosen day
+const _v76plan=rPlan;
+rPlan=function(){
+  _v76plan();
+  const st=document.getElementById('v7planStrip'),dl=document.querySelector('#main .v7dline');if(!st||!dl)return;
+  const t=tod(),o=new Date(pDate+'T00:00:00'),D=[];for(let i=0;i<14;i++)D.push(addDays(t,i));
+  const rel=pDate===t?'Today':pDate===addDays(t,1)?'Tomorrow':'',yr=o.getFullYear()!==new Date(t+'T00:00:00').getFullYear()?' '+o.getFullYear():'';
+  const w=document.createElement('div');w.className='v77d v73k';
+  w.innerHTML=`<div class="rw">${D.map(d=>`<button class="${d===pDate?'on':''}" onclick="spd('${d}')" aria-label="${fdate(d)}, ${gt(d).length} planned"><small>${v7day3(d)}</small><b>${v7dnum(d)}</b><i>${gt(d).length}</i></button>`).join('')}</div>
+    <div class="ln"><div><b>${v7day3(pDate)}, ${MONS[o.getMonth()]} ${o.getDate()}${yr}</b><span>${rel?rel+' · ':''}${gt(pDate).length} planned</span></div><label class="cal">${ic('calendar')}<input type="date" value="${pDate}" onchange="if(this.value)spd(this.value)" aria-label="Pick any date"/></label></div>`;
+  st.replaceWith(w);dl.remove();
+  const a=w.querySelector('.on');if(a)w.firstElementChild.scrollLeft=Math.max(0,a.offsetLeft-w.offsetLeft-60);
+};
+// Challenges heading: one card with the trophy, the name and how many are active
+const _v76ch=rChallenges;
+rChallenges=function(){
+  _v76ch();
+  const h=document.querySelectorAll('#main .stitle');if(h.length<2)return;
+  const n=CG.filter(g=>!cgStats(g).ended).length,d=document.createElement('div');d.className='v77h v73k';
+  d.innerHTML=`<i>${ic('trophy')}</i><div><b>The Challenge</b><span>${n} active</span></div>`;
+  h[0].replaceWith(d);h[1].remove();
+};
+
 // INIT
 pDate=off(1);
 render();
@@ -5174,6 +5210,30 @@ html.gstyle body .v7chip.v75time .lic{display:none!important}
 html.gstyle body .v7tag{background:#E1F54E!important;color:#111111!important;border:none!important;font-weight:700!important;padding:2px 10px!important;border-radius:999px!important}
 html.gstyle body .v7tag.v75miss{background:#E5383B!important;color:#FFFFFF!important}
 html.gstyle body .v7card.done .v7chip.v75time,html.gstyle body .v7card.done .v7tag{opacity:.55}
+</style>
+<style id="v77">
+/* tick button = Empty circle; empty until done, solid green when done */
+html.gstyle body button.v7tick:not(.sm){width:32px!important;height:32px!important;border:2px solid #7A7F87!important;background:transparent!important}html.gstyle body button.v7tick:not(.sm)>.lic{opacity:0;width:18px;height:18px;stroke-width:2.6}html.gstyle body button.v7tick:not(.sm).on{background:#1E9E4A!important;border-color:#1E9E4A!important}html.gstyle body button.v7tick:not(.sm).on>.lic{opacity:1}
+/* Challenges card stays exactly as it is now; only the small circles are empty until done, same green as pick 1 */
+html.gstyle body button.v7tick.sm{border:2px solid #7A7F87!important;background:transparent!important}html.gstyle body button.v7tick.sm>.lic{opacity:0}html.gstyle body button.v7tick.sm.on{background:#1E9E4A!important;border-color:#1E9E4A!important}html.gstyle body button.v7tick.sm.on>.lic{opacity:1}
+/* every yellow label is ash, everywhere in the app. "Missed" stays red, the blue Today label in Content stays blue */
+html.gstyle body .v7tag:not(.v75miss):not(.solid){background:#3C4046!important;color:#ECEEF0!important}
+html.gstyle .v73chip:has(#hToday):not(.alldone) svg{color:#AEB3BA!important}html.gstyle .v73chip:has(#hToday):not(.alldone) svg path{display:none}
+html.gstyle body div.v7tick{border:0!important;background:none!important}html.gstyle body div.v7tick .lic{color:#AEB3BA!important}
+/* the round ticks are easy to hit: 44px touch area */
+html.gstyle body button.v7tick{position:relative}html.gstyle body button.v7tick::after{content:"";position:absolute;inset:-8px}html.gstyle body button.v7tick.sm::after{inset:-11px}
+/* Plan dates */
+.v77d{color:#F1F2F4;margin:0 0 12px}.v77d button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.v77d b{font-weight:500}.v77d i{font-style:normal}
+.v77d .rw{display:flex;overflow-x:auto;scrollbar-width:none}.v77d .rw::-webkit-scrollbar{display:none}
+.v77d .rw button{flex:0 0 14.2857%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.v77d small,.v77d .rw i{font-size:13px;line-height:18px;color:#AEB3BA}.v77d .rw b{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.v77d .on b{background:#0B57D0;color:#fff}.v77d .on small{color:#F1F2F4}.v77d .on i{color:#4DA3FF}
+.v77d .ln{display:flex;align-items:center;justify-content:space-between;padding:0 2px;margin-top:6px}.v77d .ln b{display:block;font-size:18px;line-height:24px}.v77d .ln span{font-size:14px;line-height:20px;color:#AEB3BA}
+.v77d .cal{position:relative;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:#4DA3FF}.v77d .cal .lic{width:22px;height:22px}.v77d .cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+/* Challenges heading card */
+.v77h{display:flex;align-items:center;gap:14px;background:#161618;border:1px solid #232528;border-radius:18px;padding:12px 14px;margin:8px 0;color:#F1F2F4}
+.v77h i{width:44px;height:44px;border-radius:50%;background:#967000;display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}.v77h .lic{width:22px;height:22px;color:#fff;stroke:#fff}
+.v77h b{display:block;font-size:18px;line-height:24px;font-weight:500}.v77h span{font-size:14px;line-height:20px;color:#AEB3BA}
 </style>
 </body>
 <!-- v48 final deployment marker -->
