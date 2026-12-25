@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Philip Life Tracker v77</title>
+<title>Philip Life Tracker v78</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#080808"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1759,7 +1759,7 @@ body[data-pg="today"] .v7sl::after{background:#1A3A5E}
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF9F43"><path d="M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 6 6 6 11 0 4-3 7-7 7z"/></svg><b id="hStreak">0</b></span>
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#34D36E"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b id="hToday">0/0</b></span>
     </div>
-    <span class="header-ver" style="display:none">v77</span><b id="hDate" style="display:none"></b>
+    <span class="header-ver" style="display:none">v78</span><b id="hDate" style="display:none"></b>
   </div>
 </div>
 
@@ -1871,7 +1871,7 @@ function addStarterRoutines(){
   R=R.concat(add);sR();render();toast(add.length+' routines added ✅');
 }
 function backupChallenges(){
-  const data={kind:'plt_challenges',v:1,appVersion:77,at:new Date().toISOString(),CG};
+  const data={kind:'plt_challenges',v:1,appVersion:78,at:new Date().toISOString(),CG};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_challenges_${tod()}.json`;a.click();toast('Challenges backup downloaded! 📥');
@@ -4217,7 +4217,7 @@ function registerAppServiceWorker(){
 }
 
 function backup(){
-  const data={v:11,appVersion:77,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
+  const data={v:11,appVersion:78,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_tracker_${tod()}.json`;a.click();toast('Backup downloaded! 📥');
@@ -4771,6 +4771,19 @@ rPlan=function(){
     <div class="ln"><div><b>${v7day3(pDate)}, ${MONS[o.getMonth()]} ${o.getDate()}${yr}</b><span>${rel?rel+' · ':''}${gt(pDate).length} planned</span></div><label class="cal">${ic('calendar')}<input type="date" value="${pDate}" onchange="if(this.value)spd(this.value)" aria-label="Pick any date"/></label></div>`;
   st.replaceWith(w);dl.remove();
   const a=w.querySelector('.on');if(a)w.firstElementChild.scrollLeft=Math.max(0,a.offsetLeft-w.offsetLeft-60);
+};
+// v78: History dates, same open row as Plan, with the percent done under each day
+const _v77hist=rHistory;
+rHistory=function(){
+  _v77hist();
+  const st=document.getElementById('v7histStrip'),dl=document.querySelector('#main .v7dline');if(!st||!dl)return;
+  const t=tod(),o=new Date(hDate+'T00:00:00'),D=[];for(let i=13;i>=0;i--)D.push(addDays(t,-i));
+  const ago=dDays(hDate,t),rel=ago===0?'Today':ago===1?'Yesterday':ago+' days ago',yr=o.getFullYear()!==new Date(t+'T00:00:00').getFullYear()?' '+o.getFullYear():'';
+  const w=document.createElement('div');w.className='v77d v73k';
+  w.innerHTML=`<div class="rw">${D.map(d=>{const p=dayScore(d).pct;return `<button class="${d===hDate?'on':''}" onclick="shd('${d}')" aria-label="${fdate(d)}, ${p}% done"><small>${v7day3(d)}</small><b>${v7dnum(d)}</b><i>${p}%</i></button>`;}).join('')}</div>
+    <div class="ln"><div><b>${v7day3(hDate)}, ${MONS[o.getMonth()]} ${o.getDate()}${yr}</b><span>${rel}</span></div><label class="cal">${ic('calendar')}<input type="date" value="${hDate}" max="${t}" onchange="shd(this.value)" aria-label="Pick any past date"/></label></div>`;
+  st.replaceWith(w);dl.remove();
+  const r=w.firstElementChild,a=w.querySelector('.on');r.scrollLeft=a?Math.max(0,a.offsetLeft-r.offsetLeft-r.clientWidth*.57):0;
 };
 // Challenges heading: one card with the trophy, the name and how many are active
 const _v76ch=rChallenges;
