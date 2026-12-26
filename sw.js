@@ -1,4 +1,4 @@
-const CACHE='philip-life-tracker-v80';
+const CACHE='philip-life-tracker-v81';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.svg','./icons/icon-512.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./fonts/google-sans-latin-400-normal.woff2','./fonts/google-sans-latin-500-normal.woff2','./fonts/material-symbols-rounded-subset.woff2','./fonts/figtree-latin-wght-normal.woff2','./icons/l-clock.webp','./icons/l-trophy.webp','./icons/l-clap.webp','./icons/l-note.webp','./icons/l-cal.webp'];
 // All of Philip's apps share one address. Only this app's own old copies are removed, never another app's.
 const MINE=k=>k.indexOf('philip-life-tracker-')===0;

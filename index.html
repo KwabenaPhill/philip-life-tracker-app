@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Philip Life Tracker v80</title>
+<title>Philip Life Tracker v81</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#080808"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -1760,7 +1760,7 @@ body[data-pg="today"] .v7sl::after{background:#1A3A5E}
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FF9F43"><path d="M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 6 6 6 11 0 4-3 7-7 7z"/></svg><b id="hStreak">0</b></span>
       <span class="v73chip"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#34D36E"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><b id="hToday">0/0</b></span>
     </div>
-    <span class="header-ver" style="display:none">v80</span><b id="hDate" style="display:none"></b>
+    <span class="header-ver" style="display:none">v81</span><b id="hDate" style="display:none"></b>
   </div>
 </div>
 
@@ -1872,7 +1872,7 @@ function addStarterRoutines(){
   add.forEach(r=>{r.on=tod();});R=R.concat(add);sR();render();toast(add.length+' routines added ✅');
 }
 function backupChallenges(){
-  const data={kind:'plt_challenges',v:1,appVersion:80,at:new Date().toISOString(),CG};
+  const data={kind:'plt_challenges',v:1,appVersion:81,at:new Date().toISOString(),CG};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_challenges_${tod()}.json`;a.click();toast('Challenges backup downloaded! 📥');
@@ -4230,7 +4230,7 @@ function registerAppServiceWorker(){
 }
 
 function backup(){
-  const data={v:11,appVersion:80,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
+  const data={v:11,appVersion:81,at:new Date().toISOString(),T,H,HL,C,PT,CHL,CPLAN,CC,CPLVER,CG,R,RL,BK,CO,CMIG:CMIG35,CST,PI,CLOG,CPS};
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download=`philip_tracker_${tod()}.json`;a.click();toast('Backup downloaded! 📥');
@@ -4254,13 +4254,16 @@ function restore(ev){
     if(L(d.C)&&!d.C.length)delete d.C;
     let P0=null;if(d.CPLAN){if((d.CPLVER||0)>=CPLVER){P0=d.CPLAN;if((d.CMIG||0)<CMIG33)migContent33(P0);migContent35(P0);}else P0=JSON.parse(JSON.stringify(DCPLAN));}
     Object.values(d.T).forEach(l=>l.forEach(t=>{if(typeof t.time!=='string')t.time='';}));
-    const now={[SK.t]:d.T,[SK.h]:d.H,[SK.hl]:d.HL,[SK.c]:d.C,[SK.pt]:d.PT,[SK.chl]:d.CHL,[SK.cpl]:P0,[SK.cpv]:CPLVER,[SK.cc]:d.CC,[SK.cg]:d.CG,[SK.rt]:d.R,[SK.rl]:d.RL,[SK.bk]:d.BK,[SK.co]:typeof d.CO==='boolean'?d.CO:null,[SK.cst]:typeof d.CST==='string'&&d.CST?d.CST:null,[SK.pi]:typeof d.PI==='string'?d.PI:null,[SK.clog]:d.CLOG,[SK.cps]:typeof d.CPS==='string'?d.CPS:null};
+    const go=()=>{const now={[SK.t]:d.T,[SK.h]:d.H,[SK.hl]:d.HL,[SK.c]:d.C,[SK.pt]:d.PT,[SK.chl]:d.CHL,[SK.cpl]:P0,[SK.cpv]:CPLVER,[SK.cc]:d.CC,[SK.cg]:d.CG,[SK.rt]:d.R,[SK.rl]:d.RL,[SK.bk]:d.BK,[SK.co]:typeof d.CO==='boolean'?d.CO:null,[SK.cst]:typeof d.CST==='string'&&d.CST?d.CST:null,[SK.pi]:typeof d.PI==='string'?d.PI:null,[SK.clog]:d.CLOG,[SK.cps]:typeof d.CPS==='string'?d.CPS:null};
     const ks=Object.keys(now).filter(k=>now[k]!=null),was={};ks.forEach(k=>{was[k]=localStorage.getItem(k);});
     try{ks.forEach(k=>localStorage.removeItem(k));ks.forEach(k=>localStorage.setItem(k,JSON.stringify(now[k])));}
     catch(x){ks.forEach(k=>localStorage.removeItem(k));ks.forEach(k=>{if(was[k]!=null)localStorage.setItem(k,was[k]);});return toast('Not restored. Your phone storage for the apps is full. Nothing was changed.');}
     T=d.T;if(d.H)H=d.H;if(d.HL)HL=d.HL;if(d.C)C=d.C;if(d.PT)PT=d.PT;if(d.CHL)CHL=d.CHL;if(P0)CPLAN=P0;if(d.CC)CC=d.CC;if(d.CG)CG=d.CG;if(d.R)R=d.R;if(d.RL)RL=d.RL;if(d.BK)BK=d.BK;
     if(typeof d.CO==='boolean')CO=d.CO;if(typeof d.CST==='string'&&d.CST)CST=d.CST;if(typeof d.PI==='string')PI=d.PI;if(typeof d.CPS==='string')CPS=d.CPS;if(d.CLOG)CLOG=d.CLOG;
-    toast('Backup restored');render();
+    toast('Backup restored');render();};
+    const n=Object.keys(d.T).filter(k=>d.T[k].length).length,w=d.at&&!isNaN(new Date(d.at))?' It was made on '+fshort(ymd(new Date(d.at)))+'.':'';
+    const what='It has '+n+' day'+(n===1?'':'s')+' of tasks and '+((d.R||[]).length)+' routines.'+w+' It replaces what is in this app now. Your other apps are not touched.';
+    if(window.cxAsk)window.cxAsk('Restore this backup?',what,'Yes, restore it',go);else if(confirm('Restore this backup? '+what))go();
   }catch(e){toast('This file cannot be read. Nothing was changed.');}};
   r.readAsText(file);ev.target.value='';
 }
@@ -5705,7 +5708,7 @@ function draw(){q=0;var h=null,k=TAB,D=tod();if(D!==DAY){DAY=D;pDate=off(1);hDat
 var OLD={};
 var at0=null,lastD=0,VT=0,ST0=0;
 function U(){if(q||!RDY||HOLD)return;q=1;Promise.resolve().then(function(){if(HOLD){q=0;return;}try{draw();ok=1;}catch(e){console.error(e);q=0;if(!ok){RT.setAttribute('data-look','');B.remove();Object.keys(OLD).forEach(function(n){window[n]=OLD[n];});render();}}});}
-window.cxU=U;
+window.cxU=U;window.cxAsk=function(t,s,b,f){ask(t,s,b,f,{c:'bad'});};
 
 /* ---------- moving around, phone Back button ---------- */
 function st(){return {lx:1,t:TAB,p:P,h:SH,n:depth};}
@@ -5768,7 +5771,7 @@ B.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e
 B.addEventListener('input',function(e){var t=e.target,b=t.classList.contains('x-pk')&&t.parentNode.querySelector('b');if(b)b.textContent=pkt(t.type,t.value,b.dataset.e);});
 B.addEventListener('change',function(e){var c=e.target.dataset&&e.target.dataset.ch;if(c){var p=p2(c);CH[p[0]](e.target.value,p[1]);}});
 
-var KIT={ver:'80',pre:'plt_',mine:function(k){return k.indexOf('plt_')===0;},forms:/^(bform|rform|gform|cform|paste|habits)$/,day:function(){return tod()!==DAY;},
+var KIT={ver:'81',pre:'plt_',mine:function(k){return k.indexOf('plt_')===0;},forms:/^(bform|rform|gform|cform|paste|habits)$/,day:function(){return tod()!==DAY;},
  get:function(){return {a:T,b:H,c:HL,d:C,e:CLOG,f:PI,g:PT,h:CHL,i:CPLAN,j:CC,k:CG,l:R,m:RL,n:BK,o:CO,p:CPS,q:CST};},
  set:function(o){T=o.a;H=o.b;HL=o.c;C=o.d;CLOG=o.e;PI=o.f;PT=o.g;CHL=o.h;CPLAN=o.i;CC=o.j;CG=o.k;R=o.l;RL=o.m;BK=o.n;CO=o.o;CPS=o.p;CST=o.q;}};
 /* ---------- the same in all of Philip's apps: Undo, done animation, new version by itself, pull down to refresh ---------- */
