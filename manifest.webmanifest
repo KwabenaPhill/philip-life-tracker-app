@@ -33,5 +33,51 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add a task",
+      "url": "./?go=task",
+      "icons": [
+        {
+          "src": "./icons/q-task.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Plan",
+      "url": "./?go=plan",
+      "icons": [
+        {
+          "src": "./icons/q-plan.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "url": "./?go=content",
+      "icons": [
+        {
+          "src": "./icons/q-content.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Challenges",
+      "url": "./?go=chal",
+      "icons": [
+        {
+          "src": "./icons/q-chal.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
